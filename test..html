@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p>这是一个测试页面。</p>
+    <p>尝试复制这段文字，看看会发生什么！</p>
+    <textarea id="textarea" rows="5" cols="50"></textarea>
+</body>
+<script>
+    // 监听全局复制事件
+    document.addEventListener('copy', function (e) {
+        // 1. 阻止默认复制行为（避免原内容被复制）
+        e.preventDefault();
+
+        // 2. 获取用户原本选中的文本
+        const originalText = window.getSelection().toString().trim();
+
+        // 3. 自定义修改内容（比如添加水印）
+        const modifiedText = `${originalText}\n\n——————————————\n晒比吧，谁让你复制的`;
+
+        // 4. 将修改后的内容写入剪贴板
+        const clipboardData = e.clipboardData || window.clipboardData; // 兼容不同浏览器
+        if (clipboardData) {
+            clipboardData.setData('text/plain', modifiedText); // 写入纯文本
+        }
+        alert('谁让你复制的，我给你脸了');
+    });
+</script>
+
+</html>
